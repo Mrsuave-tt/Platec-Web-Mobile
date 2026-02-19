@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, deleteUser } from 'firebase/auth';
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, deleteUser, sendPasswordResetEmail } from 'firebase/auth';
 import { getFirestore, collection, doc, setDoc, getDoc, getDocs, query, where, orderBy, updateDoc } from 'firebase/firestore';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import firebaseConfig from '../../../firebase/firebaseConfig';
@@ -31,6 +31,23 @@ export const logoutUser = async () => {
 
 export const onAuthStateChangedListener = (callback) => {
   return onAuthStateChanged(auth, callback);
+};
+
+// Password Reset Function
+export const resetPassword = async (email) => {
+  try {
+    await sendPasswordResetEmail(auth, email);
+    return { 
+      success: true, 
+      message: 'Password reset email sent! Please check your inbox.' 
+    };
+  } catch (error) {
+    console.error('Password reset error:', error);
+    return { 
+      success: false, 
+      error: error.message 
+    };
+  }
 };
 
 // User Management Functions

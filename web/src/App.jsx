@@ -7,6 +7,10 @@ import AdminDashboard from './pages/AdminDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
 import AttendanceReport from './pages/AttendanceReport';
 import UserManagement from './pages/UserManagement';
+import FacultyMembers from './pages/FacultyMembers';
+import EnrolledStudents from './pages/EnrolledStudents';
+import PresentToday from './pages/PresentToday';
+import AbsentToday from './pages/AbsentToday';
 
 // Component to handle automatic navigation based on role
 const RoleBasedRedirect = () => {
@@ -92,6 +96,42 @@ function App() {
             element={
               <ProtectedRoute requiredRole="admin">
                 <UserManagement />
+              </ProtectedRoute>
+            } 
+          />
+          
+          <Route 
+            path="/faculty-members" 
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <FacultyMembers />
+              </ProtectedRoute>
+            } 
+          />
+          
+          <Route 
+            path="/enrolled-students" 
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <EnrolledStudents />
+              </ProtectedRoute>
+            } 
+          />
+          
+          <Route 
+            path="/present-today" 
+            element={
+              <ProtectedRoute>
+                <PresentToday />
+              </ProtectedRoute>
+            } 
+          />
+          
+          <Route 
+            path="/absent-today" 
+            element={
+              <ProtectedRoute>
+                <AbsentToday />
               </ProtectedRoute>
             } 
           />

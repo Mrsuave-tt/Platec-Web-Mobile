@@ -1,3 +1,16 @@
+:root {
+  --harvard-crimson: #A51C30;
+  --harvard-dark: #7A1329;
+  --harvard-light: #C8465D;
+  --harvard-gray: #6C757D;
+  --harvard-light-gray: #F8F9FA;
+  --harvard-border: #DEE2E6;
+  --harvard-text: #212529;
+  --harvard-muted: #6C757D;
+  --harvard-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  --harvard-shadow-hover: 0 4px 12px rgba(0,0,0,0.15);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,166 +18,309 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Georgia', 'Times New Roman', serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f5f5f5;
+  background-color: var(--harvard-light-gray);
+  color: var(--harvard-text);
+  line-height: 1.6;
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px 20px;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 0;
-  border-bottom: 2px solid #e0e0e0;
-  margin-bottom: 30px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--harvard-border);
+  margin-bottom: 40px;
+  background: white;
+}
+
+.header h1 {
+  color: var(--harvard-crimson);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
 }
 
 .header-actions {
   display: flex;
-  gap: 10px;
+  gap: 15px;
 }
 
 .card {
   background: white;
   border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  margin-bottom: 20px;
+  padding: 30px;
+  box-shadow: var(--harvard-shadow);
+  margin-bottom: 30px;
+  border: 1px solid var(--harvard-border);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--harvard-shadow-hover);
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  margin-bottom: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
 }
 
 .stat-card {
   background: white;
   border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 30px;
+  box-shadow: var(--harvard-shadow);
   text-align: center;
+  border: 1px solid var(--harvard-border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--harvard-shadow-hover);
+}
+
+.clickable-stat-card {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.clickable-stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(165, 28, 48, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.clickable-stat-card:hover::after {
+  left: 100%;
+}
+
+.clickable-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(165, 28, 48, 0.2);
+  border-color: var(--harvard-crimson);
 }
 
 .stat-card h3 {
-  font-size: 2em;
-  color: #667eea;
+  font-size: 2.5em;
+  color: var(--harvard-crimson);
   margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.stat-card p {
+  color: var(--harvard-muted);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 12px 24px;
   border: none;
-  border-radius: 5px;
+  border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
-  transition: opacity 0.3s;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: 'Arial', sans-serif;
 }
 
 .btn:hover {
-  opacity: 0.8;
+  transform: translateY(-1px);
+  box-shadow: var(--harvard-shadow);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn-primary {
-  background-color: #667eea;
+  background-color: var(--harvard-crimson);
   color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--harvard-dark);
 }
 
 .btn-secondary {
-  background-color: #6c757d;
+  background-color: var(--harvard-gray);
   color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5A6268;
 }
 
 .btn-success {
-  background-color: #28a745;
+  background-color: #28A745;
   color: white;
+}
+
+.btn-success:hover {
+  background-color: #218838;
 }
 
 .btn-danger {
-  background-color: #dc3545;
+  background-color: #DC3545;
   color: white;
 }
 
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn-danger:hover {
+  background-color: #C82333;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--harvard-crimson);
+  text-decoration: underline;
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.btn-link:hover {
+  color: var(--harvard-dark);
+  text-decoration: none;
+}
+
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 5px;
-  font-weight: 500;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--harvard-text);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .form-control, .form-select {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--harvard-border);
+  border-radius: 4px;
+  font-size: 16px;
+  font-family: 'Georgia', serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--harvard-crimson);
+  box-shadow: 0 0 0 3px rgba(165, 28, 48, 0.1);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--harvard-shadow);
 }
 
 .table thead {
-  background-color: #f8f9fa;
+  background-color: var(--harvard-crimson);
+  color: white;
+}
+
+.table th {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  padding: 16px 12px;
 }
 
 .table th, .table td {
-  padding: 12px;
+  padding: 16px 12px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--harvard-border);
+}
+
+.table tbody tr:hover {
+  background-color: var(--harvard-light-gray);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .status-badge {
-  padding: 5px 10px;
-  border-radius: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .status-present {
-  background-color: #d4edda;
+  background-color: #D4EDDA;
   color: #155724;
+  border: 1px solid #C3E6CB;
 }
 
 .status-absent {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: #F8D7DA;
+  color: #721C24;
+  border: 1px solid #F5C6CB;
 }
 
 .status-late {
-  background-color: #fff3cd;
+  background-color: #FFF3CD;
   color: #856404;
+  border: 1px solid #FFEAA7;
 }
 
 .success-message {
-  background-color: #d4edda;
+  background-color: #D4EDDA;
   color: #155724;
-  padding: 12px;
-  border-radius: 5px;
+  padding: 16px 20px;
+  border-radius: 4px;
   margin-bottom: 20px;
+  border: 1px solid #C3E6CB;
+  font-weight: 500;
 }
 
 .error-message {
-  background-color: #f8d7da;
-  color: #721c24;
-  padding: 12px;
-  border-radius: 5px;
+  background-color: #F8D7DA;
+  color: #721C24;
+  padding: 16px 20px;
+  border-radius: 4px;
   margin-bottom: 20px;
+  border: 1px solid #F5C6CB;
+  font-weight: 500;
 }
 
 .loading-container {
@@ -173,15 +329,22 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
+  background: white;
 }
 
 .spinner {
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #667eea;
+  border: 4px solid var(--harvard-light-gray);
+  border-top: 4px solid var(--harvard-crimson);
   border-radius: 50%;
   width: 50px;
   height: 50px;
   animation: spin 1s linear infinite;
+}
+
+.loading-container p {
+  margin-top: 20px;
+  color: var(--harvard-muted);
+  font-style: italic;
 }
 
 @keyframes spin {
@@ -189,26 +352,109 @@ body {
   100% { transform: rotate(360deg); }
 }
 
-/* Login Page */
+/* Login Page - Harvard Style */
 .login-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--harvard-crimson) 0%, var(--harvard-dark) 100%);
+  position: relative;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="100" fill="white" opacity="0.05">H</text></svg>') center/cover;
 }
 
 .login-card {
   background: white;
-  border-radius: 10px;
-  padding: 40px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  border-radius: 8px;
+  padding: 50px 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255,255,255,0.1);
 }
 
 .login-card h2 {
   text-align: center;
+  margin-bottom: 10px;
+  color: var(--harvard-crimson);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.login-card p {
+  text-align: center;
   margin-bottom: 30px;
-  color: #333;
+  color: var(--harvard-muted);
+  font-style: italic;
+}
+
+/* Harvard Navigation Style */
+.harvard-nav {
+  background: white;
+  border-bottom: 1px solid var(--harvard-border);
+  padding: 0;
+  box-shadow: var(--harvard-shadow);
+}
+
+.harvard-nav .nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.harvard-nav .nav-brand {
+  color: var(--harvard-crimson);
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 20px 0;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.harvard-nav .nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.harvard-nav .nav-item {
+  position: relative;
+}
+
+.harvard-nav .nav-link {
+  display: block;
+  padding: 25px 20px;
+  color: var(--harvard-text);
+  text-decoration: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.harvard-nav .nav-link:hover {
+  color: var(--harvard-crimson);
+  background-color: var(--harvard-light-gray);
+}
+
+.harvard-nav .nav-link.active {
+  color: var(--harvard-crimson);
+  border-bottom: 3px solid var(--harvard-crimson);
 }
