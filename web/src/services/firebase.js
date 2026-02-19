@@ -36,16 +36,36 @@ export const onAuthStateChangedListener = (callback) => {
 // Password Reset Function
 export const resetPassword = async (email) => {
   try {
-    await sendPasswordResetEmail(auth, email);
+    console.log('🔐 Attempting password reset for:', email);
+    
+    // ActionCodeSettings to redirect after password reset
+    const actionCodeSettings = {
+      url: 'http://localhost:3000/login', // Replace with your actual website URL
+      handleCodeInApp: true, // This must be true for redirect to work
+    };
+    
+    await sendPasswordResetEmail(auth, email, actionCodeSettings);
+    console.log('✅ Password reset email sent successfully to:', email);
     return { 
       success: true, 
-      message: 'Password reset email sent! Please check your inbox.' 
+      message: `Password reset email sent to ${email}! Please check your inbox and spam folder. You will be redirected to login page.` 
     };
   } catch (error) {
-    console.error('Password reset error:', error);
+    console.error('❌ Password reset error:', error);
+    let errorMessage = error.message;
+    
+    // Add more specific error messages
+    if (error.code === 'auth/user-not-found') {
+      errorMessage = 'No account found with this email address.';
+    } else if (error.code === 'auth/invalid-email') {
+      errorMessage = 'Invalid email address format.';
+    } else if (error.code === 'auth/too-many-requests') {
+      errorMessage = 'Too many requests. Please try again later.';
+    }
+    
     return { 
       success: false, 
-      error: error.message 
+      error: errorMessage 
     };
   }
 };
